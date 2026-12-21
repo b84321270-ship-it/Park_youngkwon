@@ -1,9 +1,1299 @@
-		*{
- margin : 0;
- padding: 0;
- box-sizing: border-box;
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    background-image: url('../img/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: 'Tahoma', sans-serif;
+    overflow: hidden;
+    position: relative;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
+.window-body-area,
+.wiki-main-area,
+.wiki-sidebar,
+.exhibition-scroll-area,
+.xp-task-pane,
+.xp-folder-tree-pane,
+.xp-file-list-pane {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
 
-@media screen and (max-width: 704px) {
+/* --- 모바일 세로 모드 가로 회전 안내 오버레이 (터치 기기 세로 화면 전용) --- */
+.rotate-guide-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: rgba(0, 40, 120, 0.72);
+    backdrop-filter: blur(2px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.rotate-guide-overlay.is-dismissed {
+    display: none !important;
+}
+
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 900px) {
+    .rotate-guide-overlay {
+        display: flex;
+    }
+}
+
+.rotate-guide-box {
+    width: min(340px, 92vw);
+    background: #ece9d8;
+    border: 3px solid #0055e5;
+    border-radius: 7px 7px 0 0;
+    box-shadow: 4px 4px 18px rgba(0, 0, 0, 0.65);
+    font-family: 'Dotum', '돋움', Tahoma, sans-serif;
+    font-size: 12px;
+    color: #000;
+}
+
+.rotate-guide-titlebar {
+    background: linear-gradient(to right, #0058e6, #3a93ff, #2b70c9);
+    color: #fff;
+    padding: 4px 6px;
+    font-weight: bold;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rotate-guide-dismiss {
+    border: 1px solid #fff;
+    background: #d9381e;
+    color: #fff;
+    font-size: 10px;
+    padding: 1px 6px;
+    cursor: pointer;
+}
+
+.rotate-guide-body {
+    padding: 20px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.rotate-phone-icon {
+    font-size: 34px;
+    line-height: 1;
+}
+
+.rotate-guide-text {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* --- 폭주 시작 시 찰나에 깜빡이는 옛날 XP 블루스크린(BSOD) --- */
+.xp-bsod-flash {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: #0000aa;
+    color: #ffffff;
+    font-family: 'Lucida Console', 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.32;
+    padding: 22px 26px;
+    box-sizing: border-box;
+    z-index: 999995;
+    pointer-events: none;
+    user-select: none;
+    -webkit-font-smoothing: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: hidden;
+}
+
+.xp-bsod-flash.visible {
+    display: block;
+}
+
+/* --- 그 사이에 찰나에 섞이는 완전 흰 화이트 엇나감 화면 --- */
+.xp-white-flash {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: #ffffff;
+    z-index: 999996;
+    pointer-events: none;
+}
+
+.xp-white-flash.visible {
+    display: block;
+}
+
+/* 2. 좌측 바탕화면 아이콘들 */
+.desktop {
+    position: absolute;
+    top: 45px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+    z-index: 10;
+    width: 75px;
+}
+
+.icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    color: white;
+    font-size: 12px;
+    width: 100%;
+}
+
+.icon-text {
+    color: white;
+    padding: 2px 4px;
+    margin-top: 5px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    border: 1px dotted transparent;
+    text-align: center;
+}
+
+.icon:hover .icon-text {
+    border: 1px dotted white;
+}
+
+.icon img {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
+}
+
+.desktop-secret-icon {
+    position: absolute;
+    right: 130px;
+    bottom: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 40;
+}
+
+.desktop-secret-icon img {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
+}
+
+.desktop-secret-label {
+    color: white;
+    padding: 2px 4px;
+    margin-top: 5px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* 3. 메인 윈도우 창 */
+.window {
+    display: none;
+    position: absolute;
+    top: 10px;
+    bottom: 20px;
+    left: 150px;
+    width: min(880px, calc(100vw - 170px));
+    background: #ece9d8;
+    border: 3px solid #0055e5;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.6);
+    z-index: 150;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 4. 개별 작품 및 전시 상세 보기용 서브 윈도우 창 */
+.sub-window {
+    display: none;
+    position: absolute;
+    top: 40px;
+    bottom: 30px;
+    left: 190px;
+    width: min(960px, calc(100vw - 210px));
+    background: #ece9d8;
+    border: 3px solid #0055e5;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sub-window-content {
+    background: white;
+    width: 100%;
+    min-height: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* 윈도우 XP 스타일 타이틀 바 */
+.title-bar {
+    background: linear-gradient(to right, #0058e6, #3a93ff, #2b70c9);
+    color: white;
+    padding: 3px 5px;
+    font-weight: bold;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    user-select: none;
+}
+
+.title-bar-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.title-bar-text img {
+    width: 16px;
+    height: 16px;
+}
+
+/* 창 조절 버튼들 */
+.window-buttons {
+    display: flex;
+    gap: 3px;
+}
+
+.win-btn {
+    width: 21px;
+    height: 21px;
+    border: 1px solid #ffffff;
+    border-radius: 3px;
+    color: white;
+    font-weight: bold;
+    font-size: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.min-btn, .max-btn {
+    background: linear-gradient(to bottom, #2b70c9, #1d55a0);
+}
+
+.close-btn {
+    background: linear-gradient(to bottom, #e87b66, #d9381e);
+    margin-left: 4px;
+}
+
+.win-btn:active {
+    filter: brightness(0.8);
+}
+
+/* --- 윈도우 XP 오류 / 알림 팝업창 --- */
+.xp-error-popup {
+    position: fixed;
+    width: min(300px, 84vw);
+    background: #ece9d8;
+    border: 3px solid #0055e5;
+    border-radius: 7px 7px 0 0;
+    box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.55);
+    font-family: 'Dotum', '돋움', Tahoma, sans-serif;
+    font-size: 11px;
+    color: #000;
+    user-select: none;
+    -webkit-font-smoothing: none;
+}
+
+.xp-error-popup.compact-fatal {
+    width: 204px;
+}
+
+.xp-error-titlebar {
+    background: linear-gradient(to right, #0058e6, #3a93ff, #2b70c9);
+    color: #ffffff;
+    padding: 3px 5px;
+    font-weight: bold;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+    cursor: default;
+}
+
+.xp-error-title-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 6px;
+}
+
+.xp-error-close {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border: 1px solid #ffffff;
+    border-radius: 3px;
+    background: linear-gradient(to bottom, #e87b66, #d9381e);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    line-height: 1;
+}
+
+.xp-error-close:active {
+    filter: brightness(0.85);
+}
+
+.xp-error-body {
+    padding: 16px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.xp-error-msg-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.xp-error-msg-row img {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.xp-error-msg-text {
+    font-size: 11px;
+    line-height: 1.45;
+    color: #000000;
+    word-break: break-word;
+    text-align: left;
+}
+
+.xp-error-ok-btn {
+    min-width: 74px;
+    height: 24px;
+    background: linear-gradient(to bottom, #ffffff, #e3dfd3);
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px #ffffff;
+    font-family: 'Dotum', '돋움', Tahoma, sans-serif;
+    font-size: 11px;
+    color: #000000;
+    cursor: pointer;
+    padding: 0 14px;
+}
+
+.xp-error-ok-btn:hover {
+    box-shadow: inset 0 0 0 1px #f8b330;
+}
+
+.xp-error-ok-btn:active {
+    background: #dcd8c8;
+    padding-top: 1px;
+}
+
+/* 인터넷 익스플로러 상단 툴바 스타일 */
+.ie-toolbar {
+    background-color: #ece9d8;
+    border-bottom: 1px solid #aca899;
+    font-size: 11px;
+    font-family: 'MS Sans Serif', Tahoma, sans-serif;
+    user-select: none;
+}
+
+.ie-menu-bar {
+    display: flex;
+    padding: 2px 5px;
+    gap: 12px;
+    border-bottom: 1px solid #f1efe2;
+}
+
+.ie-menu-bar span u {
+    text-decoration: underline;
+}
+
+.ie-address-bar {
+    display: flex;
+    align-items: center;
+    padding: 4px 6px;
+    gap: 6px;
+    border-bottom: 1px solid #d4d0c8;
+}
+
+.ie-address-label {
+    font-size: 12px;
+    color: #666;
+    margin-left: 2px;
+}
+
+.ie-nav-btns {
+    display: flex;
+    gap: 2px;
+    color: #777;
+    font-weight: bold;
+}
+
+.ie-address-input-wrap {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    background: white;
+    border: 1px solid #7f9db9;
+    padding: 1px 3px;
+    gap: 5px;
+}
+
+.ie-address-input-wrap img {
+    width: 14px;
+    height: 14px;
+}
+
+.ie-address-text {
+    color: black;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ie-links-bar {
+    display: flex;
+    align-items: center;
+    padding: 3px 6px;
+    gap: 8px;
+    color: #000;
+}
+
+.ie-links-bar .links-label {
+    color: #666;
+    margin-right: 4px;
+}
+
+.ie-link-item {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 1px 3px;
+    border: 1px solid transparent;
+}
+
+.ie-link-item:hover {
+    border: 1px solid #0055e5;
+    background-color: #f0f4fb;
+}
+
+/* 창 내부 스크롤 및 본문 영역 */
+.window-body-area {
+    flex: 1;
+    background-color: #ffffff;
+    padding: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.webpage-container {
+    width: 100%;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 60px;
+}
+
+/* --- 작품 탭 전용: 옛날 위키 좌측 인덱스 + 우측 3열 위키 썸네일 박스 --- */
+.wiki-works-wrap {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Dotum', '돋움', 'Gulim', '굴림', sans-serif;
+    -webkit-font-smoothing: none;
+}
+
+.wiki-sidebar {
+    width: 175px;
+    flex-shrink: 0;
+    background-color: #f6f6f6;
+    border-right: 1px solid #a7d7f9;
+    padding: 14px 10px 24px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    font-size: 11px;
+    color: #202122;
+}
+
+.wiki-sidebar-logo {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #d8d8d8;
+}
+
+.wiki-sidebar-logo-title {
+    font-weight: bold;
+    font-size: 12px;
+    color: #000;
+    letter-spacing: -0.3px;
+}
+
+.wiki-sidebar-logo-sub {
+    font-size: 10px;
+    color: #54595d;
+    margin-top: 2px;
+}
+
+.wiki-nav-group {
+    margin-bottom: 14px;
+}
+
+.wiki-nav-heading {
+    font-size: 11px;
+    color: #54595d;
+    border-bottom: 1px solid #d8d8d8;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+    font-weight: normal;
+}
+
+.wiki-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.wiki-nav-item {
+    color: #0645ad;
+    cursor: pointer;
+    padding: 2px 4px;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+.wiki-nav-item:hover {
+    text-decoration: underline;
+    background-color: #eaecf0;
+}
+
+.wiki-nav-item.active {
+    font-weight: bold;
+    color: #000;
+    background-color: #eaecf0;
+}
+
+.wiki-main-area {
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+    background: #ffffff;
+    padding: 18px 22px 50px;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+.wiki-page-header {
+    border-bottom: 1px solid #a2a9b1;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.wiki-page-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: normal;
+    font-family: 'Georgia', 'Dotum', serif;
+    color: #000;
+}
+
+.wiki-page-sub {
+    font-size: 11px;
+    color: #54595d;
+}
+
+.wiki-notice-bar {
+    background-color: #f8f9fa;
+    border: 1px solid #eaecf0;
+    padding: 5px 9px;
+    font-size: 11px;
+    color: #54595d;
+    margin-bottom: 16px;
+}
+
+/* 3열 위키 썸네일 그리드 */
+.news-links-section {
+    width: 100%;
+    font-family: 'Dotum', '돋움', 'Gulim', '굴림', monospace;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 14px;
+    align-items: stretch;
+    -webkit-font-smoothing: none;
+}
+
+.news-link-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #f8f9fa;
+    border: 1px solid #c8ccd1;
+    padding: 5px;
+    box-sizing: border-box;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.news-link-item.highlight-flash {
+    background-color: #eaf3ff;
+    border-color: #0058e6;
+}
+
+.wiki-thumb-img-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #ffffff;
+    border: 1px solid #c8ccd1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.news-link-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.news-link-item:hover {
+    border-color: #0058e6;
+}
+
+.news-link-item:hover img {
+    filter: invert(1);
+}
+
+.news-link-item:hover .work-caption {
+    color: #0645ad;
+    text-decoration: underline;
+}
+
+.wiki-caption-row {
+    margin-top: 6px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.work-caption {
+    color: #202122;
+    font-size: 11px;
+    line-height: 1.4;
+    word-break: break-word;
+    flex: 1;
+}
+
+.wiki-magnify-icon {
+    flex-shrink: 0;
+    width: 13px;
+    height: 11px;
+    border: 1px solid #a2a9b1;
+    background: #ffffff;
+    position: relative;
+    margin-top: 2px;
+}
+
+.wiki-magnify-icon::after {
+    content: "";
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    width: 6px;
+    height: 4px;
+    border: 1px solid #54595d;
+    background: #eaecf0;
+}
+
+/* 하단 윈도우 XP 상태 표시줄 */
+.win-status-bar {
+    height: 22px;
+    flex-shrink: 0;
+    background-color: #ece9d8;
+    border-top: 1px solid #aca899;
+    padding: 2px 6px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'MS Sans Serif', 'Dotum', Tahoma, sans-serif;
+    font-size: 11px;
+    color: #222;
+    user-select: none;
+}
+
+.win-status-panel {
+    height: 100%;
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.win-status-panel.main-status {
+    flex: 1;
+}
+
+.win-status-panel.zone-status {
+    width: 135px;
+    flex-shrink: 0;
+}
+
+/* 서브 창: 작품 설명 박스 */
+.work-note-box {
+    max-width: 680px;
+    margin: 24px auto 0;
+    padding: 16px 20px;
+    border-top: 1px dotted #ccc;
+    text-align: left;
+    font-family: 'Dotum', '돋움', 'Gulim', '굴림', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #222;
+    white-space: pre-line;
+    -webkit-font-smoothing: none;
+}
+
+/* --- 전시 탭 전용 XP 왼쪽 파란 사이드바 & 스크롤 레이아웃 --- */
+.exhibition-explorer-wrap {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Dotum', '돋움', Tahoma, sans-serif;
+}
+
+.xp-task-pane {
+    width: 195px;
+    flex-shrink: 0;
+    background: linear-gradient(to bottom, #7ba2e7 0%, #6375d6 100%);
+    padding: 12px 10px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    border-right: 1px solid #4c64b8;
+}
+
+.xp-task-box {
+    border-radius: 4px 4px 0 0;
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.xp-task-box-header {
+    background: linear-gradient(to right, #ffffff 0%, #c6d3f7 100%);
+    color: #215dc6;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: default;
+}
+
+.xp-task-box-header-btn {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #7f9db9;
+    color: #215dc6;
+    font-size: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.xp-task-box-body {
+    background-color: #d6dff7;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.xp-exhibition-nav-item {
+    font-size: 11px;
+    color: #215dc6;
+    padding: 4px 7px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    user-select: none;
+}
+
+.xp-exhibition-nav-item:hover {
+    text-decoration: underline;
+    color: #428eff;
+}
+
+.xp-exhibition-nav-item.active {
+    background-color: #316ac5;
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.exhibition-scroll-area {
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+    background: #ffffff;
+    padding: 35px 20px 140px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 65px;
+    scroll-behavior: smooth;
+}
+
+.exhibition-poster-block {
+    text-align: center;
+}
+
+.exhibition-poster-block a {
+    display: inline-block;
+    text-decoration: none;
+    color: #111;
+    font-family: 'Dotum', sans-serif;
+    font-size: 11px;
+}
+
+.exhibition-poster-block a:hover {
+    color: #0058e6;
+    text-decoration: underline;
+}
+
+.exhibition-poster-img {
+    display: block;
+    margin: 0 auto 8px;
+    width: 220px;
+    height: auto;
+    border: 1px solid #7f9db9;
+}
+
+.exhibition-poster-placeholder {
+    width: 220px;
+    height: 310px;
+    margin: 0 auto 8px;
+    border: 1px dashed #7f9db9;
+    background: #f7f7f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+    font-size: 11px;
+}
+
+.exhibition-poster-block a:hover img {
+    border-color: #0058e6 !important;
+    filter: invert(1);
+}
+
+/* --- CV 탭 & 직박구리 폴더 탐색기 공통 스타일 --- */
+.xp-recycle-wrap {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Dotum', '돋움', Tahoma, sans-serif;
+    font-size: 11px;
+    color: #000;
+    -webkit-font-smoothing: none;
+}
+
+.xp-folder-tree-pane {
+    width: 195px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 2px solid #d4d0c8;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.xp-folder-tree-header {
+    background: #ece9d8;
+    border-bottom: 1px solid #aca899;
+    padding: 4px 8px;
+    font-weight: bold;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.xp-folder-tree-close {
+    color: #666;
+    font-weight: normal;
+}
+
+.xp-folder-tree-body {
+    padding: 10px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    user-select: none;
+}
+
+.xp-tree-node {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 4px;
+    cursor: default;
+}
+
+.xp-tree-node.indent-1 {
+    padding-left: 16px;
+}
+
+.xp-tree-node.indent-2 {
+    padding-left: 30px;
+}
+
+.xp-tree-node.indent-3 {
+    padding-left: 44px;
+}
+
+.xp-tree-node.selected span {
+    background-color: #316ac5;
+    color: #ffffff;
+    padding: 1px 4px;
+}
+
+.xp-tree-node img {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+}
+
+.xp-file-list-pane {
+    flex: 1;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.xp-file-list-header {
+    display: grid;
+    grid-template-columns: 3.6fr 1.15fr 0.95fr 0.8fr;
+    background: linear-gradient(to bottom, #ffffff, #ece9d8);
+    border-bottom: 1px solid #aca899;
+    font-size: 11px;
+    color: #000;
+    user-select: none;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.xp-file-list-header.explorer-5col,
+.xp-file-row.explorer-5col {
+    grid-template-columns: 2.8fr 0.6fr 1.0fr 1.05fr 0.45fr;
+}
+
+.xp-file-col-head {
+    padding: 4px 8px;
+    border-right: 1px solid #aca899;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.xp-file-list-body {
+    padding-top: 8px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.xp-file-row {
+    display: grid;
+    grid-template-columns: 3.6fr 1.15fr 0.95fr 0.8fr;
+    align-items: center;
+    padding: 3px 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.xp-file-row.cv-heading-row {
+    margin-top: 7px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.xp-file-row.cv-heading-row:first-child {
+    margin-top: 0;
+}
+
+.xp-file-row.cv-heading-row .xp-file-name-badge {
+    font-weight: bold;
+    font-size: 12px;
+    color: #000000;
+}
+
+.xp-file-row.cv-sub-row .xp-file-cell:first-child {
+    padding-left: 22px;
+}
+
+.xp-tree-branch {
+    color: #9aa0a6;
+    font-family: 'GulimChe', monospace;
+    font-size: 11px;
+    margin-right: 1px;
+    flex-shrink: 0;
+}
+
+.xp-file-row.cv-sub-row .xp-file-name-badge {
+    font-weight: normal;
+    font-size: 11px;
+    color: #222222;
+}
+
+.xp-file-row.cv-link-row .xp-file-name-badge {
+    color: #0645ad;
+    text-decoration: underline;
+}
+
+.xp-file-row:hover {
+    background-color: #eef3fb;
+}
+
+.xp-file-row:hover .xp-file-name-badge,
+.xp-file-row.selected .xp-file-name-badge {
+    background-color: #316ac5;
+    color: #ffffff;
+}
+
+.xp-file-cell {
+    padding: 2px 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.xp-file-cell.size-col {
+    justify-content: flex-end;
+}
+
+.xp-file-cell img {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.xp-file-name-badge {
+    padding: 1px 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #000;
+}
+
+/* --- 직박구리 텍스트 파일 열기용 메모장(Notepad) 스타일 --- */
+.notepad-menubar {
+    display: flex;
+    gap: 12px;
+    padding: 3px 8px;
+    background-color: #ece9d8;
+    border-bottom: 1px solid #aca899;
+    font-family: 'Dotum', '돋움', Tahoma, sans-serif;
+    font-size: 11px;
+    color: #000;
+    user-select: none;
+}
+
+.notepad-doc-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 24px 50px;
+    text-align: left;
+    font-family: 'GulimChe', '굴림체', 'Dotum', '돋움', monospace;
+    font-size: 13px;
+    line-height: 1.85;
+    color: #111111;
+    -webkit-font-smoothing: none;
+}
+
+.notepad-doc-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    color: #000000;
+}
+
+.notepad-doc-meta {
+    font-size: 11px;
+    color: #666666;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px dashed #b5b5b5;
+}
+
+.notepad-doc-body {
+    white-space: pre-wrap;
+    word-break: keep-all;
+}
+
+/* 서브창 상세 스타일 */
+.sub-detail-heading {
+    margin-top: 0;
+    font-family: 'Dotum', sans-serif;
+    font-size: 13px;
+}
+
+.sub-detail-divider {
+    border: 0;
+    border-top: 1px dotted #ccc;
+    margin: 15px 0;
+}
+
+.sub-work-img-wrap {
+    margin-top: 20px;
+}
+
+.sub-work-link {
+    display: inline-block;
+}
+
+.sub-work-img {
+    max-width: 85%;
+    max-height: 65vh;
+    width: auto;
+    height: auto;
+    border: 1px solid #7f9db9;
+    cursor: zoom-in;
+}
+
+.sub-gallery-wrap {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.sub-gallery-img {
+    width: 85%;
+    height: auto;
+    border: 1px solid #7f9db9;
+}
+
+/* --- 모바일 가로 모드 대응 --- */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+    .desktop {
+        top: 14px;
+        left: 10px;
+        gap: 12px;
+        width: 64px;
+    }
+
+    .icon img,
+    .desktop-secret-icon img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .desktop-secret-icon {
+        right: 18px;
+        bottom: 18px;
+    }
+
+    .window {
+        top: 6px;
+        bottom: 6px;
+        left: 84px;
+        width: calc(100vw - 94px);
+    }
+
+    .sub-window {
+        top: 12px;
+        bottom: 12px;
+        left: 98px;
+        width: calc(100vw - 110px);
+    }
+
+    .wiki-sidebar {
+        width: 132px;
+        padding: 10px 8px;
+    }
+
+    .xp-task-pane,
+    .xp-folder-tree-pane {
+        width: 140px;
+    }
+
+    .news-links-section {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .xp-error-popup {
+        width: min(260px, 46vw);
+    }
 }

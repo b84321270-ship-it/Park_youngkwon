@@ -2,318 +2,67 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>박용권 아카이브</title>
-    <!-- 구글 폰트 불러오기 -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;300;400;500&display=swap" rel="stylesheet">
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            height: 100vh;
-            background-image: url('assets/img/bg.jpg');
-            background-size: cover;
-            background-position: center;
-            font-family: 'Tahoma', sans-serif;
-            overflow: hidden;
-            position: relative;
-        }
-        
-        /* 1. 상단 좌측 이름 */
-        .site-title {
-            position: absolute;
-            top: 20px;
-            left: 200px; 
-            color: white;
-            font-size: 32px;
-            font-weight: 300;
-            font-family: 'Noto Sans KR', sans-serif;
-            cursor: pointer;
-            z-index: 100;
-            letter-spacing: -0.5px;
-        }
-
-        /* 2. 좌측 바탕화면 아이콘들 */
-        .desktop {
-            position: absolute;
-            top: 105px; 
-            left: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-            align-items: center;
-            z-index: 10;
-            width: 75px;
-        }
-        .icon {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            color: white;
-            font-size: 12px;
-            width: 100%;
-        }
-        .icon-text {
-            color: white;
-            padding: 2px 4px;
-            margin-top: 5px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
-            border: 1px dotted transparent;
-            text-align: center;
-        }
-        .icon:hover .icon-text {
-            border: 1px dotted white;
-        }
-        .icon img {
-            width: 40px;
-            height: 40px;
-            image-rendering: pixelated;
-        }
-        
-        /* 3. 우측 메인 윈도우 창 */
-        .window {
-            display: none;
-            position: absolute;
-            top: 10px;    
-            bottom: 20px;   
-            left: 150px; 
-            width: 840px; 
-            background: #ece9d8; 
-            border: 3px solid #0055e5; 
-            border-radius: 8px 8px 0 0; 
-            box-shadow: 4px 4px 15px rgba(0,0,0,0.6);
-            z-index: 150;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        /* 4. 새롭게 뜨는 서브 윈도우 창 (Truehood 전용) */
-        .sub-window {
-            display: none;
-            position: absolute;
-            top: 50px;    
-            left: 200px; 
-            width: 1100px; 
-            height: 5000px;
-            background: #ece9d8; 
-            border: 3px solid #0055e5; 
-            border-radius: 8px 8px 0 0; 
-            box-shadow: 6px 6px 20px rgba(0,0,0,0.7);
-            z-index: 200; /* 메인 창보다 위에 오도록 설정 */
-            flex-direction: column;
-            overflow: hidden;
-        }
-        
-        /* 윈도우 XP 스타일 타이틀 바 */
-        .title-bar {
-            background: linear-gradient(to right, #0058e6, #3a93ff, #2b70c9);
-            color: white;
-            padding: 3px 5px;
-            font-weight: bold;
-            font-size: 13px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
-            cursor: default;
-        }
-        .title-bar-text {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .title-bar-text img {
-            width: 16px;
-            height: 16px;
-        }
-        
-        /* 창 조절 버튼들 */
-        .window-buttons {
-            display: flex;
-            gap: 3px;
-        }
-        .win-btn {
-            width: 21px;
-            height: 21px;
-            border: 1px solid #ffffff;
-            border-radius: 3px;
-            color: white;
-            font-weight: bold;
-            font-size: 11px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            box-shadow: inset 0 1px 1px rgba(255,255,255,0.6);
-        }
-        .min-btn, .max-btn {
-            background: linear-gradient(to bottom, #2b70c9, #1d55a0);
-        }
-        .close-btn {
-            background: linear-gradient(to bottom, #e87b66, #d9381e);
-            margin-left: 4px;
-        }
-        .win-btn:active {
-            filter: brightness(0.8);
-        }
-
-        /* --- 인터넷 익스플로러 상단 툴바 스타일 --- */
-        .ie-toolbar {
-            background-color: #ece9d8;
-            border-bottom: 1px solid #aca899;
-            font-size: 11px;
-            font-family: 'MS Sans Serif', Tahoma, sans-serif;
-            user-select: none;
-        }
-        .ie-menu-bar {
-            display: flex;
-            padding: 2px 5px;
-            gap: 12px;
-            border-bottom: 1px solid #f1efe2;
-        }
-        .ie-menu-bar span {
-            cursor: default;
-        }
-        .ie-menu-bar span u {
-            text-decoration: underline;
-        }
-        .ie-address-bar {
-            display: flex;
-            align-items: center;
-            padding: 4px 6px;
-            gap: 6px;
-            border-bottom: 1px solid #d4d0c8;
-        }
-        .ie-nav-btns {
-            display: flex;
-            gap: 2px;
-            color: #777;
-            font-weight: bold;
-        }
-        .ie-address-input-wrap {
-            display: flex;
-            align-items: center;
-            flex: 1;
-            background: white;
-            border: 1px solid #7f9db9;
-            padding: 1px 3px;
-            gap: 5px;
-        }
-        .ie-address-input-wrap img {
-            width: 14px;
-            height: 14px;
-        }
-        .ie-address-text {
-            color: black;
-            font-size: 11px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .ie-links-bar {
-            display: flex;
-            align-items: center;
-            padding: 3px 6px;
-            gap: 8px;
-            color: #000;
-        }
-        .ie-links-bar .links-label {
-            color: #666;
-            margin-right: 4px;
-        }
-        .ie-link-item {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            cursor: pointer;
-            padding: 1px 3px;
-            border: 1px solid transparent;
-        }
-        .ie-link-item:hover {
-            border: 1px solid #0055e5;
-            background-color: #f0f4fb;
-        }
-
-        /* 창 바깥쪽 배경 영역 */
-        .window-body-area {
-            flex: 1;
-            background-color: #ece9d8; 
-            padding: 0; 
-            overflow-y: auto; 
-            display: flex;
-            flex-direction: column;
-            align-items: center; 
-        }
-
-        /* 하얀색 본문 박스 */
-        .webpage-container {
-            width: 100%; 
-            background: #ffffff; 
-            border: none; 
-            box-shadow: none; 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 1200px; 
-            padding-bottom: 80px;
-        }
-
-        /* 용구 코리아 로고 이미지 제어 */
-        .yongoo-logo {
-            width: 100%; 
-            height: auto;
-            image-rendering: pixelated;
-        }
-
-        /* 🌟 2열 그리드 레이아웃 설정 */
-        .news-links-section {
-            width: 85%;
-            margin-top: 25px;
-            padding: 20px;
-            border-top: 1px dotted #ccc;
-            border-bottom: 1px dotted #ccc;
-            font-family: 'Dotum', '돋움', 'Gulim', '굴림', monospace;
-            
-            display: grid;
-            grid-template-columns: 1fr 1fr; 
-            gap: 25px 20px; 
-            
-            -webkit-font-smoothing: none;
-        }
-
-        /* 개별 작품 아이템 박스 */
-        .news-link-item {
-            display: flex;
-            flex-direction: column; 
-            text-decoration: none;
-            color: #111;
-            font-size: 11px;
-            line-height: 1.4;
-        }
-
-        /* 썸네일 이미지 스타일 */
-        .news-link-item img {
-            width: 100%; 
-            height: 300px; 
-            object-fit: cover;
-            border: 1px solid #7f9db9;
-            margin-bottom: 6px; 
-            display: block;
-        }
-
-        /* 마우스 올렸을 때 텍스트 색상 포인트 */
-        .news-link-item:hover {
-            color: #0058e6;
-            text-decoration: underline;
-            cursor: pointer;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-    <!-- 상단 좌측 이름 -->
-    <div class="site-title" onclick="closeWindow()">박용권 Park youngkwon</div>
+    <!-- 모바일 세로 모드일 때 가로 회전을 유도하는 오버레이 -->
+    <div id="rotateGuideOverlay" class="rotate-guide-overlay" aria-live="polite">
+        <div class="rotate-guide-box">
+            <div class="rotate-guide-titlebar">
+                <span>DISPLAY_ORIENTATION.EXE</span>
+                <button type="button" class="rotate-guide-dismiss" onclick="dismissRotateGuide()">무시</button>
+            </div>
+            <div class="rotate-guide-body">
+                <div class="rotate-phone-icon">📱↻</div>
+                <p class="rotate-guide-text">
+                    이 아카이브는 가로 화면 기준으로 구성되어 있습니다.<br>
+                    휴대폰을 <strong>가로로 회전</strong>해 주세요.
+                </p>
+                <button type="button" class="xp-error-ok-btn" onclick="dismissRotateGuide()">세로로 계속 보기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 폭주 시 찰나에 깜빡이는 블루스크린 레이어 -->
+    <div id="xpBsodFlash" class="xp-bsod-flash" aria-hidden="true">A problem has been detected and windows has been shut down to prevent damage
+to your computer.
+
+DRIVER_IRQL_NOT_LESS_OR_EQUAL
+
+If this is the first time you've seen this Stop error screen,
+restart your computer, If this screen appears again, follow
+these steps:
+
+Check to make sure any new hardware or software is properly installed.
+If this is a new installation, ask your hardware or software manufacturer
+for any windows updates you might need.
+
+If problems continue, disable or remove any newly installed hardware
+or software. Disable BIOS memory options such as caching or shadowing.
+If you need to use Safe Mode to remove or disable components, restart
+your computer, press F8 to select Advanced Startup Options, and then
+select Safe Mode.
+
+Technical information:
+
+*** STOP: 0x000000D1 (0x0000000C,0x00000002,0x00000000,0xF86B5A89)
+
+***        gv3.sys - Address F86B5A89 base at F86B5000, DateStamp 3dd991eb
+
+Beginning dump of physical memory
+Physical memory dump complete.
+Contact your system administrator or technical support group for further
+assistance.</div>
+
+    <!-- 그 사이에 찰나에 섞이는 완전 흰 화면 레이어 -->
+    <div id="xpWhiteFlash" class="xp-white-flash" aria-hidden="true"></div>
+
+    <!-- 오류 팝업들이 렌더링되는 레이어 -->
+    <div id="errorPopupLayer"></div>
 
     <!-- 좌측 바탕화면 아이콘들 -->
     <div class="desktop" onclick="event.stopPropagation();">
@@ -326,21 +75,20 @@
             <div class="icon-text">전시</div>
         </div>
         <div class="icon" onclick="openWindow('작가 cv')">
-            <img src="https://win98icons.alexmeub.com/icons/png/recycle_bin_empty-4.png" alt="Recycle Bin">
+            <img src="https://win98icons.alexmeub.com/icons/png/recycle_bin_full-4.png" alt="Recycle Bin">
             <div class="icon-text">cv</div>
         </div>
     </div>
 
-    <!-- 오른쪽 구석탱이 직박구리 아이콘 -->
-    <div style="position: absolute; right: 130px; bottom: 120px; display: flex; flex-direction: column; align-items: center; cursor: pointer; z-index: 40;" onclick="event.stopPropagation(); openWindow('쉿,,')">
-        <img src="https://win98icons.alexmeub.com/icons/png/directory_closed-4.png" alt="Folder" style="width: 40px; height: 40px; image-rendering: pixelated;">
-        <div style="color: white; padding: 2px 4px; margin-top: 5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); font-size: 12px; text-align: center;">직박구리</div>
+    <!-- 오른쪽 구석 직박구리 아이콘 -->
+    <div class="desktop-secret-icon" onclick="event.stopPropagation(); openWindow('쉿,,')">
+        <img src="https://win98icons.alexmeub.com/icons/png/directory_closed-4.png" alt="Folder">
+        <div class="desktop-secret-label">직박구리</div>
     </div>
 
     <!-- 메인 팝업 윈도우 창 -->
-    <div class="window" id="myWindow" onclick="event.stopPropagation();">
-        <!-- 타이틀 바 -->
-        <div class="title-bar">
+    <div class="window" id="myWindow" onclick="handleMainWindowClick(event)">
+        <div class="title-bar" data-focus-target="myWindow">
             <div class="title-bar-text">
                 <img id="windowIcon" src="" alt="">
                 <span id="windowTitle">제목</span>
@@ -348,11 +96,10 @@
             <div class="window-buttons">
                 <div class="win-btn min-btn">_</div>
                 <div class="win-btn max-btn">□</div>
-                <div class="win-btn close-btn" onclick="closeWindow()">×</div>
+                <div class="win-btn close-btn" onclick="event.stopPropagation(); closeWindow()">×</div>
             </div>
         </div>
 
-        <!-- 익스플로러 툴바 -->
         <div class="ie-toolbar">
             <div class="ie-menu-bar">
                 <span><u>F</u>ile</span>
@@ -364,7 +111,7 @@
             </div>
             <div class="ie-address-bar">
                 <div class="ie-nav-btns">◀ ▶</div>
-                <div style="font-size: 12px; color: #666; margin-left: 2px;">주소(<u>D</u>)</div>
+                <div class="ie-address-label">주소(<u>D</u>)</div>
                 <div class="ie-address-input-wrap">
                     <img id="addressIcon" src="" alt="icon">
                     <span class="ie-address-text" id="addressText">http://www.yongoo-archive.com/works</span>
@@ -372,138 +119,53 @@
             </div>
             <div class="ie-links-bar">
                 <span class="links-label">링크</span>
-                <div class="ie-link-item"><span>🔗</span> 네이버</div>
-                <div class="ie-link-item"><span>🔗</span> 야후</div>
-                <div class="ie-link-item"><span>🔗</span> 아카이브</div>
+                <div class="ie-link-item" onclick="openWindow('박용권 작품')"><span>🔗</span> 작품</div>
+                <div class="ie-link-item" onclick="openWindow('박용권 전시')"><span>🔗</span> 전시</div>
+                <div class="ie-link-item" onclick="openWindow('작가 cv')"><span>🔗</span> cv</div>
             </div>
         </div>
 
-        <!-- 창 내부 영역 -->
-        <div class="window-body-area">
-            <div class="webpage-container" id="windowContent">
-                내용이 여기에 표시됩니다.
-            </div>
+        <div class="window-body-area" id="windowBodyArea">
+            <div class="webpage-container" id="windowContent"></div>
+        </div>
+
+        <!-- 하단 윈도우 XP 상태 표시줄 -->
+        <div class="win-status-bar">
+            <div class="win-status-panel main-status" id="winStatusText">완료</div>
+            <div class="win-status-panel zone-status" id="winZoneText">🌐 인터넷</div>
         </div>
     </div>
 
-    <!-- 🌟 포스터 클릭 시 새로 뜨는 독립된 'Truehood' 서브 윈도우 창 -->
-    <div class="sub-window" id="subWindow" onclick="event.stopPropagation();">
-        <div class="title-bar">
+    <!-- 개별 작품 & 전시 상세 보기용 / 메모장용 서브 윈도우 창 -->
+    <div class="sub-window" id="subWindow" onclick="handleSubWindowClick(event)">
+        <div class="title-bar" data-focus-target="subWindow">
             <div class="title-bar-text">
-                <img src="https://win98icons.alexmeub.com/icons/png/computer_explorer-4.png" alt="icon">
-                <span>Truehood</span>
+                <img id="subWindowIcon" src="https://win98icons.alexmeub.com/icons/png/msie1-0.png" alt="icon">
+                <span id="subWindowTitle">상세 보기</span>
             </div>
             <div class="window-buttons">
                 <div class="win-btn min-btn">_</div>
                 <div class="win-btn max-btn">□</div>
-                <div class="win-btn close-btn" onclick="closeSubWindow()">×</div>
+                <div class="win-btn close-btn" onclick="event.stopPropagation(); closeSubWindow()">×</div>
             </div>
         </div>
-        <!-- 서브 창 내부 툴바 및 내용 -->
-        <div class="ie-toolbar">
-            <div class="ie-address-bar">
+        <div class="ie-toolbar" id="subWindowToolbar">
+            <div class="ie-address-bar" id="subAddressBar">
                 <div class="ie-nav-btns">◀ ▶</div>
-                <div style="font-size: 12px; color: #666; margin-left: 2px;">주소(<u>D</u>)</div>
+                <div class="ie-address-label">주소(<u>D</u>)</div>
                 <div class="ie-address-input-wrap">
-                    <img src="https://win98icons.alexmeub.com/icons/png/computer_explorer-4.png" alt="icon">
-                    <span class="ie-address-text">http://www.yongoo-archive.com/exhibition/truehood</span>
+                    <img id="subAddressIcon" src="https://win98icons.alexmeub.com/icons/png/msie1-0.png" alt="icon">
+                    <span class="ie-address-text" id="subAddressText">http://www.yongoo-archive.com/detail</span>
                 </div>
             </div>
         </div>
         <div class="window-body-area">
-            <div style="background: white; width: 100%; min-height: 100%; padding: 25px; box-sizing: border-box; text-align: center;">
-                <h3 style="margin-top: 0; font-family: 'Dotum', sans-serif; font-size: 13px;">&lt;Truehood&gt; 전시 전경 아카이브</h3>
-                <hr style="border: 0; border-top: 1px dotted #ccc; margin: 15px 0;">
-                
-                <!-- 💡 전시 전경 이미지 출력 영역 (중복 제거 완료) -->
-                <div style="margin-top: 20px;">
-                    <img src="https://d2w9rnfcy7mm78.cloudfront.net/52822951/original_1b59094257631d3660bb71cbbc18b6b6.jpg?1794818863?bc=0" alt="전시 전경" style="max-width: 85%; height: auto; border: 1px solid #7f9db9;">
-                </div>
-            </div>
+            <div id="subWindowContent" class="sub-window-content"></div>
         </div>
     </div>
 
-    <!-- 클릭 기능 스크립트 -->
-    <script>
-        function openWindow(title) {
-            const windowEl = document.getElementById('myWindow');
-            windowEl.style.display = 'flex'; 
-            
-            document.getElementById('windowTitle').innerText = title;
-            
-            let iconSrc = '';
-            let contentHtml = '';
-            let addressUrl = '';
-
-            if(title === '박용권 작품') {
-                iconSrc = 'https://win98icons.alexmeub.com/icons/png/msie1-0.png';
-                addressUrl = 'http://www.yongoo-archive.com/works';
-                
-                contentHtml = `
-                    <img src="assets/img/LOG.jpg" alt="Yongoo Logo" class="yongoo-logo">
-                    
-                    <div class="news-links-section">
-                        <a href="https://d2w9rnfcy7mm78.cloudfront.net/52820872/original_c957e6cd278450281f651858fca218c7.jpg?1794807117?bc=0" target="_blank" class="news-link-item"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52821279/original_aac9ee9c61297284e76d8604c08995eb.jpg?1794809651?bc=0" alt="thumbnail">&lt;미완: 이대로 영원히&gt; 2022, 린넨에 채색, 130.3 × 193.9 cm</a>
-                        <a href="https://d2w9rnfcy7mm78.cloudfront.net/52820874/original_5864768a7c759ee5c85973823ed3b19e.jpg?1794807127?bc=0" target="_blank" class="news-link-item"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52821282/original_9d797fc41e0fee104cc7afe5733aa09c.jpg?1794809652?bc=0">&lt;자기연민: 어떻게 하면 행복할 수 있을까?&gt; 2026, 아사에 채색, 130.3 × 162.2 cm</a>
-                        <a href="https://d2w9rnfcy7mm78.cloudfront.net/52820875/original_95f1bf6c416f84c589105ea8e7aba60a.jpg?1794807129?bc=0" target="_blank" class="news-link-item"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52821281/original_e87e0cee370d243cda2ab44e5dbc306c.jpg?1794809652?bc=0">&lt;깨달음: 가위바위보에 내면 안 되었던 것들&gt; 2026, 아사에 채색, 130.3 × 162.2 cm</a>
-                        <a href="https://d2w9rnfcy7mm78.cloudfront.net/52820880/original_90f3c35bcf26494d25b2c8a8fab9cf25.jpg?1794807152?bc=0" target="_blank" class="news-link-item"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52821277/original_eacf919577b7cf9a99b7445dcc663c11.jpg?1794809651?bc=0">&lt;경계의 사이, 완전한 순간&gt; 2026, 아사에 채색, 97.0 × 130.3 cm</a>
-                        <a href="https://d2w9rnfcy7mm78.cloudfront.net/52820881/original_7215a7e8cf9d1571a7b6808533f598a2.jpg?1794807153?bc=0" target="_blank" class="news-link-item"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52821283/original_5ec34b52b724ea5c517afae0aebed86a.jpg?1794809652?bc=0">&lt;신음, 축제&gt; 2026, 광목에 채색, 97 × 162.2 cm</a>
-                        <a href="https://d2w9rnfcy7mm78.cloudfront.net/52820882/original_040361cb4008663efbd4a0e1277df8e7.jpg?1794807155?bc=0" target="_blank" class="news-link-item"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52821276/original_dd17ce1ea9fae59894c0c95ae010686a.jpg?1794809650?bc=0">&lt;펑터지고뭉게뭉게솟아올라결국에는부서지고축늘어져 어딘가에매달리게될거야&gt; 2026, 장지에 채색, 39 × 53 cm</a> 
-                        <a href="https://d2w9rnfcy7mm78.cloudfront.net/52820884/original_75955faa0c05830a79dee51ecef92667.jpg?1794807163?bc=0" target="_blank" class="news-link-item"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52821285/original_a10f5b19d6fc9507a07e4ce7bbc04cfa.jpg?1794809653?bc=0">&lt;미끌어지는&gt; 2026, 광목에 채색, 97.0 × 162.2 cm</a>
-                        <a href="https://d2w9rnfcy7mm78.cloudfront.net/52820888/original_24eb567b3b4ddb9ba9d3ecf83bd95bd9.jpg?1794807188?bc=0" target="_blank" class="news-link-item"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52821284/original_b4f3174787d6dbba2aac7e10a61c1b7a.jpg?1794809652?bc=0">&lt;미끌어지는_2&gt; 2026, 장지에 채색, 130.3 × 162.2 cm</a> 
-                        <a href="https://d2w9rnfcy7mm78.cloudfront.net/52820891/original_3b2c8e0fd773b909d29f950fa4b726c5.jpg?1794807199?bc=0" target="_blank" class="news-link-item"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52821278/original_4c503ed5ed0ad591c2b56597fa747b4f.jpg?1794809651?bc=0">&lt;미시적 관점으로 보기&gt; 2026, 장지에 채색, 27.3 × 39.4 cm</a> 
-                        <a href="https://d2w9rnfcy7mm78.cloudfront.net/52820892/original_cde6b60e81ad405643998435a36a5d51.jpg?1794807199?bc=0" target="_blank" class="news-link-item"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52821919/original_f543c3404e3eaa86c47dd70e969d163c.jpg?1794813416?bc=0">&lt;미시적 관점으로 보기_2&gt; 2026, 장지에 채색, 27.3 × 39.4 cm</a> 
-                        <a href="https://d2w9rnfcy7mm78.cloudfront.net/52821055/original_343905f31c5cbc2a263cf50da4f57cb2.jpg?1794808257?bc=0" target="_blank" class="news-link-item"><img src="https://d2w9rnfcy7mm78.cloudfront.net/52821280/original_0f6366ff110f06ef86629905429be9ee.jpg?1794809651?bc=0">&lt;감추어진 것을 상상하기&gt; 2026, 아사에 채색, 97.0 × 193.9 cm</a>
-                    </div>
-                `;
-            } else if(title === '박용권 전시') {
-                iconSrc = 'https://win98icons.alexmeub.com/icons/png/computer_explorer-4.png';
-                addressUrl = 'http://www.yongoo-archive.com/exhibition';
-                
-                contentHtml = `
-                    <hr>
-                    <p style="padding:0 20px; text-align: center;">
-                        <a href="javascript:void(0);" onclick="openSubWindow()" class="news-link-item" style="display:inline-block;">
-                            <img src="https://d2w9rnfcy7mm78.cloudfront.net/52822993/original_00f9affd493c165f0a8ac2b2331c67ec.jpg?1794819126?bc=0" style="display:block; margin:0 auto; width:350px; height:auto; max-width:60%;">
-                            &lt;Truehood&gt;
-                        </a>
-                    </p>
-                `;
-            } else if(title === '작가 cv') {
-                iconSrc = 'https://win98icons.alexmeub.com/icons/png/recycle_bin_empty-4.png';
-                addressUrl = 'http://www.yongoo-archive.com/cv';
-                contentHtml = '<h2 style="padding:20px;">[CV] Artist Info</h2><hr><p style="padding:0 20px;">작가 이력이 들어갈 공간입니다.</p>';
-            } else if(title === '쉿,,') {
-                iconSrc = 'https://win98icons.alexmeub.com/icons/png/directory_closed-4.png';
-                addressUrl = 'http://www.yongoo-archive.com/secret';
-                contentHtml = '<h2 style="padding:20px;">[직박구리] Secret</h2><hr><p style="padding:0 20px;">비밀 공간입니다.</p>';
-            }
-
-            document.getElementById('windowIcon').src = iconSrc;
-            document.getElementById('addressIcon').src = iconSrc;
-            document.getElementById('addressText').innerText = addressUrl;
-            document.getElementById('windowContent').innerHTML = contentHtml;
-        }
-
-        function openSubWindow() {
-            const subWin = document.getElementById('subWindow');
-            subWin.style.display = 'flex';
-        }
-
-        function closeSubWindow() {
-            const subWin = document.getElementById('subWindow');
-            subWin.style.display = 'none';
-        }
-
-        function closeWindow() {
-            const windowEl = document.getElementById('myWindow');
-            windowEl.style.display = 'none';
-            closeSubWindow();
-        }
-
-        window.addEventListener('click', function() {
-            closeWindow();
-        });
-    </script>
+    <!-- 1. 수정할 데이터(작품·노트·전시·CV·직박구리·팝업)  2. 동작 스크립트 -->
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/app.js"></script>
 </body>
 </html>
