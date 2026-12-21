@@ -1244,56 +1244,197 @@ body {
     border: 1px solid #7f9db9;
 }
 
-/* --- 모바일 가로 모드 대응 --- */
+/* --- 모바일 가로 모드 전용 컴팩트 설정 (PC 영향 없음) --- */
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
     .desktop {
-        top: 14px;
-        left: 10px;
-        gap: 12px;
-        width: 64px;
+        top: 10px;
+        left: 8px;
+        gap: 10px;
+        width: 56px;
     }
 
     .icon img,
     .desktop-secret-icon img {
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
+    }
+
+    .icon-text,
+    .desktop-secret-label {
+        font-size: 10px;
+        margin-top: 2px;
+        padding: 1px 2px;
     }
 
     .desktop-secret-icon {
-        right: 18px;
-        bottom: 18px;
+        right: 12px;
+        bottom: 12px;
     }
 
     .window {
-        top: 6px;
-        bottom: 6px;
-        left: 84px;
-        width: calc(100vw - 94px);
+        top: 4px;
+        bottom: 4px;
+        left: 70px;
+        width: calc(100vw - 82px);
+        border-width: 2px;
     }
 
     .sub-window {
-        top: 12px;
-        bottom: 12px;
-        left: 98px;
-        width: calc(100vw - 110px);
+        top: 8px;
+        bottom: 8px;
+        left: 82px;
+        width: calc(100vw - 96px);
+        border-width: 2px;
+    }
+
+    .title-bar {
+        padding: 2px 4px;
+        font-size: 11px;
+    }
+
+    .title-bar-text {
+        gap: 4px;
+    }
+
+    .title-bar-text img {
+        width: 13px;
+        height: 13px;
+    }
+
+    .win-btn {
+        width: 16px;
+        height: 16px;
+        font-size: 10px;
+    }
+
+    .ie-menu-bar {
+        display: none;
+    }
+
+    .ie-address-bar {
+        padding: 2px 4px;
+        gap: 4px;
+    }
+
+    .ie-address-label,
+    .ie-nav-btns {
+        font-size: 10px;
+    }
+
+    .ie-address-input-wrap {
+        padding: 0 3px;
+    }
+
+    .ie-address-text {
+        font-size: 10px;
+    }
+
+    .ie-links-bar {
+        padding: 1px 4px;
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .win-status-bar {
+        height: 18px;
+        font-size: 10px;
     }
 
     .wiki-sidebar {
-        width: 132px;
-        padding: 10px 8px;
+        width: 116px;
+        padding: 6px 6px 12px;
+        font-size: 10px;
+    }
+
+    .wiki-sidebar-logo {
+        padding-bottom: 5px;
+        margin-bottom: 5px;
+    }
+
+    .wiki-nav-group {
+        margin-bottom: 8px;
+    }
+
+    .wiki-main-area {
+        padding: 8px 10px 24px;
+    }
+
+    .wiki-page-header {
+        margin-bottom: 6px;
+        padding-bottom: 3px;
+    }
+
+    .wiki-page-header h2 {
+        font-size: 13px;
+    }
+
+    .wiki-notice-bar {
+        display: none;
+    }
+
+    .news-links-section {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .news-link-item {
+        padding: 3px;
+    }
+
+    .work-caption {
+        font-size: 9.5px;
+        line-height: 1.25;
     }
 
     .xp-task-pane,
     .xp-folder-tree-pane {
-        width: 140px;
+        width: 120px;
+        padding: 6px 5px;
     }
 
-    .news-links-section {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+    .exhibition-scroll-area {
+        padding: 16px 12px 60px;
+        gap: 32px;
     }
 
     .xp-error-popup {
-        width: min(260px, 46vw);
+        width: min(215px, 42vw);
+        border-width: 2px;
+    }
+
+    .xp-error-popup.compact-fatal {
+        width: 165px;
+    }
+
+    .xp-error-titlebar {
+        padding: 2px 4px;
+        font-size: 10px;
+    }
+
+    .xp-error-close {
+        width: 15px;
+        height: 15px;
+        font-size: 10px;
+    }
+
+    .xp-error-body {
+        padding: 8px 10px 8px;
+        gap: 8px;
+    }
+
+    .xp-error-msg-row img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .xp-error-msg-text {
+        font-size: 10px;
+    }
+
+    .xp-error-ok-btn {
+        min-width: 56px;
+        height: 20px;
+        font-size: 10px;
+        padding: 0 8px;
     }
 }
