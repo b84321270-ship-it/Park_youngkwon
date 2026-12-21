@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>박용권 아카이브</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- 모바일 세로 모드일 때 가로 회전을 유도하는 오버레이 -->
+    <div id="rotateGuideOverlay" class="rotate-guide-overlay" aria-live="polite">
+        <div class="rotate-guide-box">
+            <div class="rotate-guide-titlebar">
+                <span>DISPLAY_ORIENTATION.EXE</span>
+                <button type="button" class="rotate-guide-dismiss" onclick="dismissRotateGuide()">무시</button>
+            </div>
+            <div class="rotate-guide-body">
+                <div class="rotate-phone-icon">📱↻</div>
+                <p class="rotate-guide-text">
+                    이 아카이브는 가로 화면 기준으로 구성되어 있습니다.<br>
+                    휴대폰을 <strong>가로로 회전</strong>해 주세요.
+                </p>
+                <button type="button" class="xp-error-ok-btn" onclick="dismissRotateGuide()">세로로 계속 보기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 폭주 시 찰나에 깜빡이는 블루스크린 레이어 -->
+    <div id="xpBsodFlash" class="xp-bsod-flash" aria-hidden="true">A problem has been detected and windows has been shut down to prevent damage
+to your computer.
+
+DRIVER_IRQL_NOT_LESS_OR_EQUAL
+
+If this is the first time you've seen this Stop error screen,
+restart your computer, If this screen appears again, follow
+these steps:
+
+Check to make sure any new hardware or software is properly installed.
+If this is a new installation, ask your hardware or software manufacturer
+for any windows updates you might need.
+
+If problems continue, disable or remove any newly installed hardware
+or software. Disable BIOS memory options such as caching or shadowing.
+If you need to use Safe Mode to remove or disable components, restart
+your computer, press F8 to select Advanced Startup Options, and then
+select Safe Mode.
+
+Technical information:
+
+*** STOP: 0x000000D1 (0x0000000C,0x00000002,0x00000000,0xF86B5A89)
+
+***        gv3.sys - Address F86B5A89 base at F86B5000, DateStamp 3dd991eb
+
+Beginning dump of physical memory
+Physical memory dump complete.
+Contact your system administrator or technical support group for further
+assistance.</div>
+
+    <!-- 그 사이에 찰나에 섞이는 완전 흰 화면 레이어 -->
+    <div id="xpWhiteFlash" class="xp-white-flash" aria-hidden="true"></div>
+
+    <!-- 오류 팝업들이 렌더링되는 레이어 -->
+    <div id="errorPopupLayer"></div>
+
+    <!-- 좌측 바탕화면 아이콘들 -->
+    <div class="desktop" onclick="event.stopPropagation();">
+        <div class="icon" onclick="openWindow('박용권 작품')">
+            <img src="https://win98icons.alexmeub.com/icons/png/msie1-0.png" alt="IE">
+            <div class="icon-text">작품</div>
+        </div>
+        <div class="icon" onclick="openWindow('박용권 전시')">
+            <img src="https://win98icons.alexmeub.com/icons/png/computer_explorer-4.png" alt="My Computer">
+            <div class="icon-text">전시</div>
+        </div>
+        <div class="icon" onclick="openWindow('작가 cv')">
+            <img src="https://win98icons.alexmeub.com/icons/png/recycle_bin_full-4.png" alt="Recycle Bin">
+            <div class="icon-text">cv</div>
+        </div>
+    </div>
+
+    <!-- 오른쪽 구석 직박구리 아이콘 -->
+    <div class="desktop-secret-icon" onclick="event.stopPropagation(); openWindow('쉿,,')">
+        <img src="https://win98icons.alexmeub.com/icons/png/directory_closed-4.png" alt="Folder">
+        <div class="desktop-secret-label">직박구리</div>
+    </div>
+
+    <!-- 메인 팝업 윈도우 창 -->
+    <div class="window" id="myWindow" onclick="handleMainWindowClick(event)">
+        <div class="title-bar" data-focus-target="myWindow">
+            <div class="title-bar-text">
+                <img id="windowIcon" src="" alt="">
+                <span id="windowTitle">제목</span>
+            </div>
+            <div class="window-buttons">
+                <div class="win-btn min-btn">_</div>
+                <div class="win-btn max-btn">□</div>
+                <div class="win-btn close-btn" onclick="event.stopPropagation(); closeWindow()">×</div>
+            </div>
+        </div>
+
+        <div class="ie-toolbar">
+            <div class="ie-menu-bar">
+                <span><u>F</u>ile</span>
+                <span><u>E</u>dit</span>
+                <span><u>V</u>iew</span>
+                <span><u>F</u>avorites</span>
+                <span><u>T</u>ools</span>
+                <span><u>H</u>elp</span>
+            </div>
+            <div class="ie-address-bar">
+                <div class="ie-nav-btns">◀ ▶</div>
+                <div class="ie-address-label">주소(<u>D</u>)</div>
+                <div class="ie-address-input-wrap">
+                    <img id="addressIcon" src="" alt="icon">
+                    <span class="ie-address-text" id="addressText">http://www.yongoo-archive.com/works</span>
+                </div>
+            </div>
+            <div class="ie-links-bar">
+                <span class="links-label">링크</span>
+                <div class="ie-link-item" onclick="openWindow('박용권 작품')"><span>🔗</span> 작품</div>
+                <div class="ie-link-item" onclick="openWindow('박용권 전시')"><span>🔗</span> 전시</div>
+                <div class="ie-link-item" onclick="openWindow('작가 cv')"><span>🔗</span> cv</div>
+            </div>
+        </div>
+
+        <div class="window-body-area" id="windowBodyArea">
+            <div class="webpage-container" id="windowContent"></div>
+        </div>
+
+        <!-- 하단 윈도우 XP 상태 표시줄 -->
+        <div class="win-status-bar">
+            <div class="win-status-panel main-status" id="winStatusText">완료</div>
+            <div class="win-status-panel zone-status" id="winZoneText">🌐 인터넷</div>
+        </div>
+    </div>
+
+    <!-- 개별 작품 & 전시 상세 보기용 / 메모장용 서브 윈도우 창 -->
+    <div class="sub-window" id="subWindow" onclick="handleSubWindowClick(event)">
+        <div class="title-bar" data-focus-target="subWindow">
+            <div class="title-bar-text">
+                <img id="subWindowIcon" src="https://win98icons.alexmeub.com/icons/png/msie1-0.png" alt="icon">
+                <span id="subWindowTitle">상세 보기</span>
+            </div>
+            <div class="window-buttons">
+                <div class="win-btn min-btn">_</div>
+                <div class="win-btn max-btn">□</div>
+                <div class="win-btn close-btn" onclick="event.stopPropagation(); closeSubWindow()">×</div>
+            </div>
+        </div>
+        <div class="ie-toolbar" id="subWindowToolbar">
+            <div class="ie-address-bar" id="subAddressBar">
+                <div class="ie-nav-btns">◀ ▶</div>
+                <div class="ie-address-label">주소(<u>D</u>)</div>
+                <div class="ie-address-input-wrap">
+                    <img id="subAddressIcon" src="https://win98icons.alexmeub.com/icons/png/msie1-0.png" alt="icon">
+                    <span class="ie-address-text" id="subAddressText">http://www.yongoo-archive.com/detail</span>
+                </div>
+            </div>
+        </div>
+        <div class="window-body-area">
+            <div id="subWindowContent" class="sub-window-content"></div>
+        </div>
+    </div>
+
+    <!-- 1. 수정할 데이터(작품·노트·전시·CV·직박구리·팝업)  2. 동작 스크립트 -->
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
