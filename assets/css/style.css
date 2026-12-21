@@ -1246,195 +1246,141 @@ body {
 
 /* --- 모바일 가로 모드 전용 컴팩트 설정 (PC 영향 없음) --- */
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
-    .desktop {
-        top: 10px;
-        left: 8px;
-        gap: 10px;
-        width: 56px;
-    }
-
-    .icon img,
-    .desktop-secret-icon img {
-        width: 28px;
-        height: 28px;
-    }
-
-    .icon-text,
-    .desktop-secret-label {
-        font-size: 10px;
-        margin-top: 2px;
-        padding: 1px 2px;
-    }
-
-    .desktop-secret-icon {
-        right: 12px;
-        bottom: 12px;
-    }
-
-    .window {
-        top: 4px;
-        bottom: 4px;
-        left: 70px;
-        width: calc(100vw - 82px);
-        border-width: 2px;
-    }
-
-    .sub-window {
-        top: 8px;
-        bottom: 8px;
-        left: 82px;
-        width: calc(100vw - 96px);
-        border-width: 2px;
-    }
-
-    .title-bar {
-        padding: 2px 4px;
-        font-size: 11px;
-    }
-
-    .title-bar-text {
-        gap: 4px;
-    }
-
-    .title-bar-text img {
-        width: 13px;
-        height: 13px;
-    }
-
-    .win-btn {
-        width: 16px;
-        height: 16px;
-        font-size: 10px;
-    }
-
-    .ie-menu-bar {
-        display: none;
-    }
-
-    .ie-address-bar {
-        padding: 2px 4px;
-        gap: 4px;
-    }
-
-    .ie-address-label,
-    .ie-nav-btns {
-        font-size: 10px;
-    }
-
-    .ie-address-input-wrap {
-        padding: 0 3px;
-    }
-
-    .ie-address-text {
-        font-size: 10px;
-    }
-
-    .ie-links-bar {
-        padding: 1px 4px;
-        gap: 6px;
-        font-size: 10px;
-    }
-
-    .win-status-bar {
-        height: 18px;
-        font-size: 10px;
-    }
-
-    .wiki-sidebar {
-        width: 116px;
-        padding: 6px 6px 12px;
-        font-size: 10px;
-    }
-
-    .wiki-sidebar-logo {
-        padding-bottom: 5px;
-        margin-bottom: 5px;
-    }
-
-    .wiki-nav-group {
-        margin-bottom: 8px;
-    }
-
-    .wiki-main-area {
-        padding: 8px 10px 24px;
-    }
-
-    .wiki-page-header {
-        margin-bottom: 6px;
-        padding-bottom: 3px;
-    }
-
-    .wiki-page-header h2 {
-        font-size: 13px;
-    }
-
-    .wiki-notice-bar {
-        display: none;
-    }
-
-    .news-links-section {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-    }
-
-    .news-link-item {
-        padding: 3px;
-    }
-
-    .work-caption {
-        font-size: 9.5px;
-        line-height: 1.25;
-    }
-
-    .xp-task-pane,
-    .xp-folder-tree-pane {
-        width: 120px;
-        padding: 6px 5px;
-    }
-
-    .exhibition-scroll-area {
-        padding: 16px 12px 60px;
-        gap: 32px;
-    }
-
-    .xp-error-popup {
-        width: min(215px, 42vw);
-        border-width: 2px;
-    }
-
-    .xp-error-popup.compact-fatal {
-        width: 165px;
-    }
-
-    .xp-error-titlebar {
-        padding: 2px 4px;
-        font-size: 10px;
-    }
-
-    .xp-error-close {
-        width: 15px;
-        height: 15px;
-        font-size: 10px;
-    }
-
-    .xp-error-body {
-        padding: 8px 10px 8px;
-        gap: 8px;
-    }
-
-    .xp-error-msg-row img {
-        width: 24px;
-        height: 24px;
-    }
-
-    .xp-error-msg-text {
-        font-size: 10px;
-    }
-
-    .xp-error-ok-btn {
+    .xp-error-ok-btn:active {
         min-width: 56px;
         height: 20px;
         font-size: 10px;
         padding: 0 8px;
     }
+}
+
+/* --- XP 스타일 화면 회전 안내 오버레이 (전역 배치) --- */
+.xp-rotate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 28, 88, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+.xp-rotate-overlay[hidden] {
+    display: none !important;
+}
+
+.xp-rotate-overlay .xp-window {
+    background: #ece9d8;
+    border: 2px solid #0054e3;
+    border-radius: 6px 6px 3px 3px;
+    box-shadow:
+        inset 1px 1px 0 #ffffff,
+        0 10px 28px rgba(0, 0, 0, 0.45);
+    font-family: "Gulim", "Malgun Gothic", "Tahoma", sans-serif;
+    color: #000;
+    overflow: hidden;
+}
+
+.xp-rotate-overlay .xp-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 5px 8px;
+    background: linear-gradient(180deg, #0997ff 0%, #0058ee 12%, #0050e6 88%, #003bb5 100%);
+    border-bottom: 1px solid #002d8c;
+}
+
+.xp-rotate-overlay .xp-titlebar-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.55);
+}
+
+.xp-rotate-overlay .xp-title-icon {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+}
+
+.xp-rotate-overlay .xp-btn-close {
+    width: 21px;
+    height: 21px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #e98573 0%, #d4462f 55%, #b82d18 100%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.xp-rotate-overlay .xp-btn-close:active {
+    background: linear-gradient(180deg, #a82612 0%, #d4462f 100%);
+}
+
+.xp-rotate-overlay .xp-body {
+    padding: 16px 14px 14px;
+}
+
+.xp-rotate-overlay .xp-content-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.xp-rotate-overlay .xp-msg-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+}
+
+.xp-rotate-overlay .xp-lead {
+    margin: 0 0 6px;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.xp-rotate-overlay .xp-sub {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #333;
+}
+
+.xp-rotate-overlay .xp-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.xp-rotate-overlay .xp-btn {
+    min-width: 78px;
+    padding: 5px 12px;
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f3ee 65%, #e3e0d3 100%);
+    color: #000;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 #fff;
+}
+
+.xp-rotate-overlay .xp-btn-primary {
+    outline: 1px solid #003c74;
+    outline-offset: -3px;
+}
+
+.xp-rotate-overlay .xp-btn:active {
+    background: #dcd8c8;
 }

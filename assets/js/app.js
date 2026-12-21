@@ -76,27 +76,79 @@ function bindTitleBarFocusHandlers() {
 }
 
 /* =========================================================
-   모바일 세로 모드 안내 & 화면 회전/리사이즈 대응
+   모바일 세로 모드 XP 회전 안내 팝업 & 화면 회전/리사이즈 대응
    ========================================================= */
-function isMobileTouchDevice() {
-    return window.matchMedia('(hover: none) and (pointer: coarse)').matches &&
-        window.innerWidth <= 900;
+const ROTATE_SESSION_KEY = 'xp_rotate_dismissed_session';
+
+function getRotatePopupElements() {
+    return {
+        overlay: document.getElementById('xp-rotate-overlay'),
+        btnOk: document.getElementById('xp-rotate-ok'),
+        btnClose: document.getElementById('xp-rotate-close'),
+        btnDismissSession: document.getElementById('xp-rotate-dismiss-session')
+    };
 }
 
-function dismissRotateGuide() {
-    const overlay = document.getElementById('rotateGuideOverlay');
-    if (overlay) overlay.classList.add('is-dismissed');
+function isMobilePortrait() {
+    const isTouch =
+        window.matchMedia('(hover: none) and (pointer: coarse)').matches ||
+        navigator.maxTouchPoints > 0;
+    const isPortrait =
+        window.matchMedia('(orientation: portrait)').matches ||
+        window.innerHeight > window.innerWidth;
+    const isNarrowScreen = Math.min(window.screen.width || 0, window.innerWidth) <= 900;
+    return isTouch && isPortrait && isNarrowScreen;
+}
+
+function hideRotatePopupOnce() {
+    const { overlay } = getRotatePopupElements();
+    if (overlay) overlay.hidden = true;
+}
+
+function dismissRotatePopupForSession() {
+    sessionStorage.setItem(ROTATE_SESSION_KEY, '1');
+    hideRotatePopupOnce();
+}
+
+function syncRotatePopup() {
+    const { overlay } = getRotatePopupElements();
+    if (!overlay) return;
+
+    if (!isMobilePortrait()) {
+        sessionStorage.removeItem(ROTATE_SESSION_KEY);
+        overlay.hidden = true;
+        return;
+    }
+
+    const dismissed = sessionStorage.getItem(ROTATE_SESSION_KEY) === '1';
+    overlay.hidden = dismissed;
+}
+
+function bindRotatePopupEvents() {
+    const { overlay, btnOk, btnClose, btnDismissSession } = getRotatePopupElements();
+    if (!overlay || overlay.dataset.bound === '1') return;
+
+    overlay.dataset.bound = '1';
+    overlay.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+    btnOk?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        hideRotatePopupOnce();
+    });
+    btnClose?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        hideRotatePopupOnce();
+    });
+    btnDismissSession?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dismissRotatePopupForSession();
+    });
 }
 
 function syncLayoutForViewport() {
-    const overlay = document.getElementById('rotateGuideOverlay');
-    if (overlay) {
-        if (!isMobileTouchDevice()) {
-            overlay.classList.add('is-dismissed');
-        } else if (window.innerWidth > window.innerHeight) {
-            overlay.classList.remove('is-dismissed');
-        }
-    }
+    bindRotatePopupEvents();
+    syncRotatePopup();
 
     if (pinnedSpreadCoords) {
         pinnedSpreadCoords = pinnedSpreadCoords.map(pt =>
@@ -949,13 +1001,14 @@ window.addEventListener('keydown', function(e) {
     }
 });
 
-window.addEventListener('resize', syncLayoutForViewport);
+window.addEventListener('resize', syncLayoutForViewport, { passive: true });
 window.addEventListener('orientationchange', () => {
-    setTimeout(syncLayoutForViewport, 120);
+    setTimeout(syncLayoutForViewport, 150);
 });
 
 window.addEventListener('DOMContentLoaded', function() {
     bindTitleBarFocusHandlers();
+    bindRotatePopupEvents();
     spawnSpreadPopups(true);
     syncLayoutForViewport();
 });

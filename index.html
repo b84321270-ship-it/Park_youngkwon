@@ -9,23 +9,31 @@
 </head>
 <body>
 
-    <!-- 모바일 세로 모드일 때 가로 회전을 유도하는 오버레이 -->
-    <div id="rotateGuideOverlay" class="rotate-guide-overlay" aria-live="polite">
-        <div class="rotate-guide-box">
-            <div class="rotate-guide-titlebar">
-                <span>DISPLAY_ORIENTATION.EXE</span>
-                <button type="button" class="rotate-guide-dismiss" onclick="dismissRotateGuide()">무시</button>
-            </div>
-            <div class="rotate-guide-body">
-                <div class="rotate-phone-icon">📱↻</div>
-                <p class="rotate-guide-text">
-                    이 아카이브는 가로 화면 기준으로 구성되어 있습니다.<br>
-                    휴대폰을 <strong>가로로 회전</strong>해 주세요.
-                </p>
-                <button type="button" class="xp-error-ok-btn" onclick="dismissRotateGuide()">세로로 계속 보기</button>
-            </div>
-        </div>
+    <div id="xp-rotate-overlay" class="xp-rotate-overlay" role="dialog" aria-modal="true" aria-labelledby="xp-rotate-title" hidden>
+  <div class="xp-window" style="width: min(360px, 92vw);">
+    <div class="xp-titlebar">
+      <div class="xp-titlebar-left">
+        <img class="xp-title-icon" src="https://win98icons.alexmeub.com/icons/png/msg_info-0.png" alt="" />
+        <span id="xp-rotate-title">화면 회전 안내</span>
+      </div>
+      <button type="button" class="xp-btn-close" id="xp-rotate-close" aria-label="닫기">×</button>
     </div>
+    <div class="xp-body">
+      <div class="xp-content-row">
+        <img class="xp-msg-icon" src="https://win98icons.alexmeub.com/icons/png/msg_warning-0.png" alt="경고" />
+        <div class="xp-text">
+          <p class="xp-lead">모바일에서는 <strong>가로 모드</strong>로 보시는 것을 권장합니다.</p>
+          <p class="xp-sub">기기를 가로로 회전하면 아카이브 창과 텍스트가 정상 비율로 표시됩니다.</p>
+        </div>
+      </div>
+      <div class="xp-actions">
+        <button type="button" class="xp-btn" id="xp-rotate-dismiss-session">이번 접속 동안 닫기</button>
+        <button type="button" class="xp-btn xp-btn-primary" id="xp-rotate-ok">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+        
 
     <!-- 폭주 시 찰나에 깜빡이는 블루스크린 레이어 -->
     <div id="xpBsodFlash" class="xp-bsod-flash" aria-hidden="true">A problem has been detected and windows has been shut down to prevent damage
